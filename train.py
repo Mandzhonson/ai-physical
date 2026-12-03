@@ -22,6 +22,7 @@ from device_utils import (
 import jax
 import torch
 from mujoco_playground import registry, wrapper_torch
+from mujoco_playground.config import manipulation_params
 from rsl_rl.runners import OnPolicyRunner
 
 from config import ENV_NAME, build_runner_cfg
@@ -83,6 +84,9 @@ def main():
 
     env_cfg = registry.get_default_config(ENV_NAME)
     apply_mjx_overrides_to_playground_cfg(env_cfg)
+    print(manipulation_params.rsl_rl_config("PandaPickCube").to_dict())
+    env_cfg.reward_config.scales.box_target = 0.0
+    print(env_cfg.reward_config.scales)
     raw_env = registry.load(ENV_NAME, config=env_cfg)
 
     brax_env = wrapper_torch.RSLRLBraxWrapper(
